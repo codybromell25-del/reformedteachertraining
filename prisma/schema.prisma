@@ -1,5 +1,5 @@
-// Reformed Education database. Completely separate from Balance:
-// its own Supabase project, its own connection strings.
+// Reformed Teacher Training database. Completely separate from Balance:
+// its own Neon project, its own connection strings.
 
 generator client {
   provider = "prisma-client-js"
@@ -7,10 +7,12 @@ generator client {
 
 datasource db {
   provider  = "postgresql"
-  // Supabase "Transaction pooler" string (port 6543, ends ?pgbouncer=true). Used by the running site.
+  // Neon's pooled connection. Vercel sets it when Neon is added from the
+  // project's Storage tab. Used by the running site.
   url       = env("DATABASE_URL")
-  // Supabase "Session pooler" or direct string (port 5432). Used only for migrations.
-  directUrl = env("DIRECT_URL")
+  // Neon's direct (unpooled) connection, also set by Vercel. Used only for
+  // migrations.
+  directUrl = env("DATABASE_URL_UNPOOLED")
 }
 
 /// Staff who can sign in to /admin. Students will be added as USER
