@@ -37,11 +37,10 @@ Neon's free plan sleeps a database after a few minutes idle and wakes it on the 
 
 ### 3. Add the remaining settings
 
-In the project's **Settings**, then **Environment Variables**, add:
+In the project's **Settings**, then **Environment Variables**, add these. No signing key is needed: without `AUTH_SECRET`, the app derives one from the database connection, which Vercel keeps secret.
 
 | Name | Value |
 |---|---|
-| `AUTH_SECRET` | Any long random string. One is in `.env.live` on the developer's Mac, or run `openssl rand -base64 32`. |
 | `SITE_URL` | The live address, for example `https://reformedteachertraining.vercel.app` |
 | `INITIAL_ADMIN_NAME` | Your name |
 | `INITIAL_ADMIN_EMAIL` | The email you'll sign in with |
