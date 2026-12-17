@@ -35,7 +35,7 @@ const STUDIOS: { name: string; photos: Photo[] }[] = [
   { name: "donegal town", photos: DONEGAL },
 ];
 
-const TICKER = ["pilates teacher training", "on the mat", "on the reformer", "spring 2027", ...SITE.towns.map((t) => t.toLowerCase())];
+const TICKER = ["pilates teacher training", "on the mat", "on the reformer", "2027", ...SITE.towns.map((t) => t.toLowerCase())];
 
 export default function Home() {
   return (
@@ -84,7 +84,7 @@ export default function Home() {
             </h1>
             <div className="lg:pb-1">
               <p className="max-w-[30ch] font-serif text-[18px] leading-[1.5] text-paper/85">
-                The first intake starts in spring&nbsp;2027.
+                The first intake starts in 2027.
               </p>
               <a
                 href="#waitlist"
@@ -183,7 +183,7 @@ export default function Home() {
           />
           <div className="mx-auto grid max-w-[1240px] gap-x-12 gap-y-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="font-serif text-[15px] text-paper/70 italic">Spring 2027</p>
+              <p className="font-serif text-[15px] text-paper/70 italic">2027</p>
               <h2 className="neon-heading mt-3 text-[clamp(56px,7.4vw,112px)] leading-[0.92] lowercase">
                 join the waitlist.
               </h2>

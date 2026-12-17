@@ -18,7 +18,7 @@ const sanchez = Sanchez({
 });
 
 const description =
-  "Pilates teacher training from Reformed in Enniskillen. On the mat, on the reformer, or both. First intake spring 2027.";
+  "Pilates teacher training from Reformed in Enniskillen. On the mat, on the reformer, or both. First intake 2027.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3010"),
