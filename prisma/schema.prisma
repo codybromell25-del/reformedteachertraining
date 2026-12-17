@@ -1,0 +1,66 @@
+// Reformed Education database. Completely separate from Balance:
+// its own Supabase project, its own connection strings.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  // Supabase "Transaction pooler" string (port 6543, ends ?pgbouncer=true). Used by the running site.
+  url       = env("DATABASE_URL")
+  // Supabase "Session pooler" or direct string (port 5432). Used only for migrations.
+  directUrl = env("DIRECT_URL")
+}
+
+/// Staff who can sign in to /admin. Students will be added as USER
+/// when the course platform is built.
+enum Role {
+  ADMIN
+  USER
+}
+
+/// The pathway someone is interested in when they join the waitlist.
+enum InterestPathway {
+  MAT
+  REFORMER
+  COMPREHENSIVE
+  UNSURE
+}
+
+enum Experience {
+  REGULAR    // takes classes regularly
+  OCCASIONAL // takes classes now and then
+  TEACHER    // already teaches
+  NEW        // new to Pilates
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique // always stored lower-case
+  passwordHash String
+  role         Role     @default(USER)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+/// One row per email that joined the waitlist. Joining again with the
+/// same email updates the row instead of creating a duplicate.
+model WaitlistSignup {
+  id          String          @id @default(cuid())
+  name        String
+  email       String          @unique // always stored lower-case
+  pathway     InterestPathway
+  /// What they wrote when they picked "Not sure yet". Empty otherwise.
+  pathwayNote String?
+  experience  Experience
+  /// The privacy line shown beside the form when they joined.
+  consentText String
+  contacted   Boolean         @default(false)
+  contactedAt DateTime?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([createdAt])
+}
